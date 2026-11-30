@@ -9,6 +9,7 @@
 
 <div class="portfolio-filters">
     <button class="filter-btn active" onclick="filterProjects('all', this)">ALL</button>
+    <button class="filter-btn" onclick="filterProjects('web', this)">WEB APPS</button>
     <button class="filter-btn" onclick="filterProjects('mobile', this)">MOBILE APPS</button>
     <button class="filter-btn" onclick="filterProjects('academic', this)">ACADEMIC</button>
     <button class="filter-btn" onclick="filterProjects('system', this)">SYSTEM DESIGN</button>
@@ -19,6 +20,7 @@
     @foreach($p['proyek'] as $pr)
     @php
         $catSlug = match(strtoupper($pr['kategori'])) {
+            'WEB APP' => 'web',
             'MOBILE APP' => 'mobile',
             'ACADEMIC PROJECT' => 'academic',
             'SYSTEM DESIGN' => 'system',
@@ -26,14 +28,19 @@
             default => 'other'
         };
         $isMobile = $catSlug === 'mobile';
-        $bgThumb = str_contains($pr['gambar'], 'myschedule')
-            ? '#F7F1E5'
-            : (str_contains($pr['gambar'], 'mywork') ? '#282828' : ($isMobile ? '#000000' : '#222222'));
+        $isContained = $isMobile || $catSlug === 'web';
+        $bgThumb = match(true) {
+            str_contains($pr['gambar'], 'pos-tahutempe') => '#FFFFFF',
+            str_contains($pr['gambar'], 'myschedule') => '#F7F1E5',
+            str_contains($pr['gambar'], 'mywork') => '#282828',
+            $isMobile => '#000000',
+            default => '#222222',
+        };
     @endphp
     <div class="project-card" data-category="{{ $catSlug }}">
         <div class="project-thumb" style="background: {{ $bgThumb }};">
             <img src="{{ asset($pr['gambar']) }}" alt="{{ $pr['judul'] }}"
-                 @if($isMobile) width="1024" height="1024" style="object-fit: contain; padding: 12px;" @endif>
+                 @if($isContained) width="1024" height="1024" style="object-fit: contain; padding: 12px;" @endif>
         </div>
         <div class="project-body">
             <div class="project-cat">{{ $pr['kategori'] }}</div>

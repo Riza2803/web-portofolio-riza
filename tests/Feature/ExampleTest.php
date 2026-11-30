@@ -30,13 +30,17 @@ class ExampleTest extends TestCase
         }
 
         $this->assertFileExists(public_path('img/mywork.png'));
+        $this->assertFileExists(public_path('img/pos-tahutempe.png'));
 
         $projectPage = $this->get('/project');
+        $projectPage->assertSee('Sistem POS & Akuntansi Tahu Tempe Mang Odoy');
+        $projectPage->assertSee('https://github.com/Riza2803/Sistem-POS-TahuTempe', false);
+        $projectPage->assertSee('img/pos-tahutempe.png', false);
         $projectPage->assertSee('MyWork: Task & Schedule Manager');
         $projectPage->assertSee('https://github.com/Riza2803/MyWork-app', false);
         $projectPage->assertSee('img/mywork.png', false);
 
         $aboutPage = $this->get('/about');
-        $aboutPage->assertSeeInOrder(['6', 'Proyek Selesai']);
+        $aboutPage->assertSeeInOrder(['7', 'Proyek Selesai']);
     }
 }
