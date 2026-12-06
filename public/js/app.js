@@ -488,8 +488,9 @@
         const desc =
             card.getAttribute('data-desc') || card.querySelector('.project-desc')?.textContent || '';
         const imgSrc = card.querySelector('.project-thumb img')?.getAttribute('src') || '';
-        const url = card.querySelector('.project-link')?.getAttribute('href') || '#';
-        const label = card.querySelector('.project-link')?.textContent || 'Buka Tautan ↗';
+        const linkEl = card.querySelector('a.project-link');
+        const url = linkEl?.getAttribute('href') || '';
+        const label = linkEl?.textContent || 'Buka Tautan ↗';
         const tags = Array.from(card.querySelectorAll('.tag-pill')).map((p) => p.textContent);
 
         if (mTitle) mTitle.textContent = title;
@@ -500,8 +501,14 @@
             mImg.alt = title;
         }
         if (mLink) {
-            mLink.href = url;
-            mLink.textContent = label;
+            if (url) {
+                mLink.href = url;
+                mLink.textContent = label;
+                mLink.style.display = '';
+            } else {
+                mLink.removeAttribute('href');
+                mLink.style.display = 'none';
+            }
         }
         if (mTags) {
             mTags.innerHTML = tags.map((t) => `<span class="tag-pill">${t}</span>`).join('');

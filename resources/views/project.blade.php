@@ -28,7 +28,7 @@
             default => 'other'
         };
         $isMobile = $catSlug === 'mobile';
-        $isContained = $isMobile || $catSlug === 'web';
+        $isContained = $isMobile || str_contains($pr['gambar'], 'pos-tahutempe');
         $bgThumb = match(true) {
             str_contains($pr['gambar'], 'pos-tahutempe') => '#FFFFFF',
             str_contains($pr['gambar'], 'myschedule') => '#F7F1E5',
@@ -40,7 +40,7 @@
     <div class="project-card" data-category="{{ $catSlug }}">
         <div class="project-thumb" style="background: {{ $bgThumb }};">
             <img src="{{ asset($pr['gambar']) }}" alt="{{ $pr['judul'] }}"
-                 @if($isContained) width="1024" height="1024" style="object-fit: contain; padding: 12px;" @endif>
+                 @if($isContained) width="1024" height="1024" style="object-fit: contain; padding: 12px;" @elseif($catSlug === 'web') style="object-position: top center;" @endif>
         </div>
         <div class="project-body">
             <div class="project-cat">{{ $pr['kategori'] }}</div>
@@ -52,7 +52,11 @@
                     <span class="tag-pill">{{ $t }}</span>
                     @endforeach
                 </div>
+                @if(!empty($pr['url']))
                 <a class="project-link" href="{{ $pr['url'] }}" target="_blank" rel="noopener noreferrer">{{ $pr['label'] }}</a>
+                @elseif(!empty($pr['label']))
+                <span class="project-link" style="color: #777777; cursor: default;">{{ $pr['label'] }}</span>
+                @endif
             </div>
         </div>
     </div>

@@ -13,7 +13,7 @@ $profile = [
     'foto_about' => 'img/rz1.jpg',
     'stats' => [
         ['angka' => '3', 'label' => 'Pengalaman'],
-        ['angka' => '7', 'label' => 'Proyek Selesai'],
+        ['angka' => '9', 'label' => 'Proyek Selesai'],
         ['angka' => '5+', 'label' => 'Skill'],
         ['angka' => '1', 'label' => 'Tim Dipimpin (PM)'],
     ],
@@ -33,6 +33,8 @@ $profile = [
     // Daftar proyek
     'proyek' => [
         ['gambar' => 'img/pos-tahutempe.png', 'kategori' => 'WEB APP', 'judul' => 'Sistem POS & Akuntansi Tahu Tempe Mang Odoy', 'deskripsi' => 'Sistem POS kasir, pembukuan kas harian, kontrol piutang warung langganan, dan manajemen bahan baku pabrik tahu tempe.', 'tags' => ['Laravel', 'PHP', 'SQLite', 'Tailwind CSS'], 'url' => 'https://github.com/Riza2803/Sistem-POS-TahuTempe', 'label' => 'GitHub ↗'],
+        ['gambar' => 'img/landing-tahutempe.png', 'kategori' => 'WEB APP', 'judul' => 'Landing Page Pabrik Tahu Tempe Mang Odoy', 'deskripsi' => 'Landing page profil usaha dan katalog produk harian (tahu goreng, tempe plastik, tempe daun pisang) dengan alur produksi dapur, modal detail kemasan, dan pemesanan WhatsApp.', 'tags' => ['HTML5', 'CSS3', 'JavaScript', 'GSAP'], 'url' => 'https://tahutempe-mangodoy.web.id', 'label' => 'Kunjungi ↗'],
+        ['gambar' => 'img/landing-parabolaheri.png', 'kategori' => 'WEB APP', 'judul' => 'Landing Page & Katalog Heri Parabola', 'deskripsi' => 'Website profil usaha dan katalog perangkat parabola, receiver, STB, dan CCTV dengan galeri interaktif, pencari paket instalasi, pemesanan WhatsApp, serta panel admin CRUD produk.', 'tags' => ['Laravel', 'PHP', 'SQLite', 'JavaScript'], 'url' => '', 'label' => 'Proyek Lokal'],
         ['gambar' => 'img/mywork.png', 'kategori' => 'MOBILE APP', 'judul' => 'MyWork: Task & Schedule Manager', 'deskripsi' => 'Aplikasi manajemen tugas dan jadwal luring dengan analitik beban kerja mingguan, pengingat interaktif, dan widget Android.', 'tags' => ['React Native', 'JavaScript', 'SQLite', 'Expo'], 'url' => 'https://github.com/Riza2803/MyWork-app', 'label' => 'GitHub ↗'],
         ['gambar' => 'img/myschedule.png', 'kategori' => 'MOBILE APP', 'judul' => 'MySchedule — Offline Agenda & Widget', 'deskripsi' => 'Aplikasi manajemen agenda luring dengan widget Android interaktif, alarm pengingat, dan kategori kustom.', 'tags' => ['React Native', 'TypeScript', 'SQLite', 'Expo'], 'url' => 'https://github.com/Riza2803/MySchedule-app', 'label' => 'GitHub ↗'],
         ['gambar' => 'img/mywallet.png', 'kategori' => 'MOBILE APP', 'judul' => 'MyWallet — Expense Tracker', 'deskripsi' => 'Aplikasi pelacak keuangan pribadi offline-first dengan rekap multi-periode, pengingat tagihan, dan multi-akun.', 'tags' => ['React Native', 'TypeScript', 'SQLite', 'Expo'], 'url' => 'https://github.com/Riza2803/MyWallet-app', 'label' => 'GitHub ↗'],
